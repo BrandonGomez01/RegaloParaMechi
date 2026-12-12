@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¡Te recibiste! 🎓</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0; font-family:'Segoe UI',sans-serif; background:#FFF7ED; color:#1F2937; overflow-x:hidden; text-align:center}
+  .screen{min-height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center; padding:30px 20px}
+  h1{font-size:2.6rem; color:#7C3AED; margin:10px 0; line-height:1.1}
+  h2{color:#7C3AED; font-size:1.9rem}
+  p{font-size:1.1rem; line-height:1.6; max-width:600px}
+  button{padding:15px 30px; border:none; border-radius:30px; font-size:1.15rem; font-weight:bold; cursor:pointer; margin:10px; background:#7C3AED; color:white; box-shadow:0 5px 20px rgba(124,58,237,.3)}
+  #menu{display:none}
+  .opciones{display:flex; flex-wrap:wrap; justify-content:center; gap:15px; margin-top:20px}
+  .card{width:160px; background:white; border-radius:22px; padding:22px 10px; box-shadow:0 8px 25px rgba(0,0,0,.08); cursor:pointer}
+  .card:hover{transform:scale(1.05)}
+  .card span{font-size:45px}
+  .seccion{display:none; padding:35px 20px; max-width:650px; margin:auto}
+  .seccion img{width:90%; max-width:340px; border-radius:16px; margin:12px 0}
+  .diploma{background:#FFFBEB; border:4px double #F59E0B; border-radius:15px; padding:30px 20px; margin:20px auto}
+  .diploma h3{font-size:1.8rem; margin:5px; color:#92400E}
+  .timeline{text-align:left; max-width:500px; margin:20px auto; border-left:3px solid #DDD6FE; padding-left:20px}
+  .timeline div{margin:18px 0}
+  .timeline b{color:#7C3AED}
+  .volver{background:#EDE9FE; color:#7C3AED}
+  .confetti{position:fixed; top:-20px; font-size:22px; animation:caer linear forwards; z-index:99; pointer-events:none}
+  @keyframes caer{to{transform:translateY(110vh) rotate(360deg); opacity:0}}
+  .galeria{position:relative; max-width:380px; margin:20px auto}
+  .galeria img{width:100%; max-width:380px; height:auto; max-height:500px; object-fit:contain; display:none; border-radius:18px; background:#fff}
+  .galeria img.activa{display:block}
+  .galeria-btn{padding:10px 18px; font-size:1rem; background:white; color:#7C3AED}
+  .puntos{margin-top:10px; font-size:1.1rem; letter-spacing:5px}
+  .contador{background:white; border:2px solid #E9D5FF; border-radius:20px; padding:25px 15px; margin:20px auto}
+  .contador b{font-size:3rem; color:#7C3AED; display:block}
+</style>
+</head>
+<body>
+
+<!-- MUSICA QUE SUENA DESDE QUE ENTRA AL MENU -->
+<audio id="musicaFondo" loop>
+  <source src="Best Of Me1.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PANTALLA 1 -->
+<div class="screen" id="pantalla1">
+  <div style="font-size:70px">🎓</div>
+  <h1>¡TE QUEREMOS!<br>¡MECHI!</h1>
+  <p><b>Para Mechi</b><br>nuestra profe<br>Te queremos mucho.</p>
+  <button onclick="entrar()">Tocá acá 🎉</button>
+  <p style="font-size:.95rem; color:#6B7280">Tenés una sorpresa esperándote...</p>
+</div>
+
+<!-- MENU - SIN CAJITA DE MUSICA -->
+<div class="screen" id="menu">
+  <h1>¡Lo lograste! 🥹🎓</h1>
+  <p>Elegí por dónde querés empezar:</p>
+  <div class="opciones">
+    <div class="card" onclick="abrir('carta')"><span>💌</span><br><b>Carta</b><br><small>Para vos</small></div>
+    <div class="card" onclick="abrir('galeria')"><span>📸</span><br><b>Galería</b><br><small>Nuestras fotos</small></div>
+    <div class="card" onclick="abrir('logro')"><span>🎓</span><br><b>Tu logro</b><br><small>Tu camino</small></div>
+    <div class="card" onclick="abrir('diploma')"><span>🏆</span><br><b>Diploma</b><br><small>Descargalo</small></div>
+    <div class="card" onclick="abrir('video')"><span>🎁</span><br><b>Sorpresa</b><br><small>Al final!</small></div>
+  </div>
+  <br>
+  <button onclick="pausarMusica()" id="btnMusica" style="background:white; color:#7C3AED; font-size:.95rem; padding:10px 20px;">⏸️ Pausar música</button>
+</div>
+
+<!-- CARTA -->
+<div class="seccion" id="carta">
+  <h2>Nuestra cartita para vos 💌</h2>
+  <p>Para nuestra futura seño ❤️<br><br>Hoy queremos decirte lo orgullosos y felices que estamos por vos. Sabemos todo el esfuerzo, las ganas y la dedicación que pusiste para llegar hasta acá, y hoy ver que cumplís este sueño nos llena de alegría.
+
+Estamos seguros de que vas a ser una maestra hermosa, de esas que dejan huellitas en el corazón de cada nene, porque tenés un corazón enorme y una forma de ser que te hace especial.
+
+Ojalá nunca dejes de soñar, de luchar por lo que querés y de confiar en vos misma, porque te merecés todo lo lindo que te está pasando y muchísimo más.
+
+Gracias por dejarnos acompañarte en este camino y por ser parte de nuestras vidas. Hoy celebramos tu logro, pero también la persona hermosa que sos.
+
+Te queremos muchísimo y estamos muy orgullosos de vos. Que nunca te falten motivos para sonreír y sueños por cumplir.
+
+Con mucho amor,
+tus amigos ❤️</p>
+  <br><button class="volver" onclick="volverMenu()">Volver al menú</button>
+</div>
+
+<!-- GALERIA -->
+<div class="seccion" id="galeria">
+  <h2>Nuestras fotos 📸</h2>
+  <p>Algunos de nuestros mejores recuerdos.</p>
+  <div class="galeria">
+    <img src="Foto16.jpeg" class="activa" alt="Foto 16">
+    <img src="Foto2.JPG" alt="Foto 2">
+   
+  </div>
+  <button class="galeria-btn volver" onclick="cambiarFoto(-1)">⬅️ Anterior</button>
+  <button class="galeria-btn volver" onclick="cambiarFoto(1)">Siguiente ➡️</button>
+  <div class="puntos" id="puntos">● ○ ○ ○</div>
+  <br><button class="volver" onclick="volverMenu()">Volver al menú</button>
+</div>
+
+<!-- SU LOGRO + CONTADOR -->
+<div class="seccion" id="logro">
+  <h2>Tu camino hasta acá 🎓</h2>
+  <div class="contador">
+    <p style="margin:0">El <b>10/03/2023</b> arrancaste y hoy al <b>26/11/2026</b> pasaron</p>
+    <b id="diasTotal">1357</b>
+    <p style="margin:0; font-size:1.2rem"><b>días y te recibiste 🎓</b></p>
+    <p style="font-size:.95rem; color:#6B7280">1357 días de esfuerzo, de noches sin dormir, de querer dejar todo y de seguir igual. Valió la pena.</p>
+  </div>
+  <div class="timeline">
+    <div><b>10/03/2023 - Empezaste</b><br>Con miedo, con dudas, pero empezaste.</div>
+    <div><b>26/11/2026 - ¡TE RECIBISTE! 🎉</b><br>Licenciada. Lo lograste.</div>
+  </div>
+  <br><button class="volver" onclick="volverMenu()">Volver al menú</button>
+</div>
+
+<!-- DIPLOMA -->
+<div class="seccion" id="diploma">
+  <h2>Tu diploma 🏆</h2>
+  <p>Sacale captura y subilo a Instagram!</p>
+  <div class="diploma">
+    <div style="font-size:40px">🎓</div>
+    <p style="letter-spacing:3px; font-size:.9rem">DIPLOMA DE HONOR</p>
+    <h3>Berenice</h3>
+    <p>Por haberse recibido de</p>
+    <h3>Maestra</h3>
+    <p>Con mucho esfuerzo, noches sin dormir y mucha garra.<br><br>Buenos Aires, Noviembre 2026</p>
+  </div>
+  <br><button class="volver" onclick="volverMenu()">Volver al menú</button>
+</div>
+
+<!-- SORPRESA -->
+<div class="seccion" id="video">
+  <h2>Sorpresa 🎁</h2>
+  <p>Te grabamos esto entre todos porque te queremos y estamos re orgullosos de vos.</p>
+<a href="https://youtu.be/Do3SAKjOgbA" target="_blank">
+  <img src="https://img.youtube.com/vi/Do3SAKjOgbA/0.jpg" width="100%" style="border-radius:15px" alt="Ver video">
+</a>
+  <p><b>¡TE AMAMOS, MAESTRA! 🎓❤️</b></p>
+  <br><button class="volver" onclick="volverMenu()">Volver al menú</button>
+</div>
+
+<script>
+  const emojis = ['🎓','🎉','✨','🎊','💜','⭐'];
+  function tirarConfetti(){
+    for(let i=0; i<60; i++){
+      const c = document.createElement('div');
+      c.className='confetti';
+      c.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+      c.style.left = Math.random()*100+'vw';
+      c.style.animationDuration = (Math.random()*2+2)+'s';
+      document.body.appendChild(c);
+      setTimeout(()=>c.remove(), 4000);
+    }
+  }
+  tirarConfetti();
+  setInterval(tirarConfetti, 3500);
+
+  function entrar(){
+    document.getElementById('pantalla1').style.display='none';
+    document.getElementById('menu').style.display='flex';
+    document.getElementById('musicaFondo').play();
+    window.scrollTo(0,0);
+  }
+  function pausarMusica(){
+    const musica = document.getElementById('musicaFondo');
+    const btn = document.getElementById('btnMusica');
+    if(musica.paused){ musica.play(); btn.textContent='⏸️ Pausar música'; }
+    else{ musica.pause(); btn.textContent='▶️ Poner música'; }
+  }
+  function abrir(id){
+    document.getElementById('menu').style.display='none';
+    document.querySelectorAll('.seccion').forEach(s=>s.style.display='none');
+    document.getElementById(id).style.display='block';
+    window.scrollTo(0,0);
+  }
+  function volverMenu(){
+    document.querySelectorAll('.seccion').forEach(s=>s.style.display='none');
+    document.getElementById('menu').style.display='flex';
+    window.scrollTo(0,0);
+  }
+  let fotoActual = 0;
+  function cambiarFoto(direccion){
+    const fotos = document.querySelectorAll('#galeria .galeria img');
+    fotos[fotoActual].classList.remove('activa');
+    fotoActual = (fotoActual + direccion + fotos.length) % fotos.length;
+    fotos[fotoActual].classList.add('activa');
+    let puntos = '';
+    fotos.forEach((_, i)=>{ puntos += i===fotoActual ? '● ' : '○ '; });
+    document.getElementById('puntos').textContent = puntos.trim();
+  }
+  const inicio = new Date(2023, 2, 10);
+  const fin = new Date(2026, 10, 26);
+  const dias = Math.round((fin - inicio) / (1000*60*60*24));
+  document.getElementById('diasTotal').textContent = dias;
+</script>
+</body>
+</html>
